@@ -28,6 +28,12 @@ namespace QuizGame
             }
         }
 
+        public PlayQuizViewModel(Quiz quiz)
+        {
+            Quiz = quiz;
+            CurrentQuestion = Quiz.GetRandomQuestion();
+            SelectedAnswerIndex = -1;
+        }
 
         public PlayQuizViewModel()
         {

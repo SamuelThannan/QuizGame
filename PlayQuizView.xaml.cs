@@ -20,21 +20,46 @@ namespace QuizGame
     /// </summary>
     public partial class PlayQuizView : UserControl
     {
+        private MainWindow main;
         public PlayQuizViewModel ViewModel { get; set; }
-        public PlayQuizView()
+
+        public PlayQuizView(MainWindow window, Quiz quiz)
         {
             InitializeComponent();
-            ViewModel = new PlayQuizViewModel();
+            main = window;
+            ViewModel = new PlayQuizViewModel(quiz);
             DataContext = ViewModel;
         }
-        
-        public void AnswerButton_Click(object sender, RoutedEventArgs e)
+
+        private void MainMenu_Click(object sender, RoutedEventArgs e)
         {
-            Button button = sender as Button;
-            int selectedIndex = int.Parse(button.Tag.ToString());
+            main.ShowMainMenu();
+        }
+        private void AnswerButton_Click(object sender, RoutedEventArgs e)
+        {
+            int selectedIndex = 0;
+
+            Button btn = sender as Button;
+            if (btn != null && btn.Tag != null)
+            {
+                string tag = btn.Tag.ToString();
+
+                if (tag == "0")
+                {
+                    selectedIndex = 0;
+                }
+                else if (tag == "1")
+                {
+                    selectedIndex = 1;
+                }
+                else if (tag == "2")
+                {
+                    selectedIndex = 2;
+                }
+            }
+
+            ViewModel.SelectedAnswerIndex = selectedIndex;
             ViewModel.NextQuestion(selectedIndex);
         }
-
-        
     }
 }

@@ -1,0 +1,46 @@
+﻿<UserControl x:Class="QuizGame.EditQuizView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:QuizGame"
+        mc:Ignorable="d"
+        Height="600" Width="450">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="8"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <ListBox x:Name="List" DisplayMemberPath="Statement" SelectionChanged="List_SelectionChanged"/>
+        
+        <StackPanel Grid.Column="2">
+
+            <Button Content="Main Menu" HorizontalAlignment="Left" Click="MainMenu_Click" Width="100"/>
+            <TextBlock Text="Quiz Title (used when saving):" Margin="10"/>
+            <TextBox x:Name="TitleBox"/>
+
+            <TextBlock Text="Question:" Margin="10"/>
+            <TextBox x:Name="QText"/>
+
+            <TextBlock Text="Answers:" Margin="10"/>
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <RadioButton x:Name="R1" GroupName="C"/>
+                <TextBox x:Name="A1" Width="300" Margin="5"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <RadioButton x:Name="R2" GroupName="C"/>
+                <TextBox x:Name="A2" Width="300" Margin="5"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <RadioButton x:Name="R3" GroupName="C"/>
+                <TextBox x:Name="A3" Width="300" Margin="5"/>
+            </StackPanel>
+
+            <Button Content="Save Changes" Click="SaveChanges_Click" Width="120" Margin="10"/>
+            <Button Content="Save Quiz to JSON" Click="SaveQuiz_Click" Width="150" Margin="10"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

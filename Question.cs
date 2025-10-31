@@ -12,6 +12,8 @@ namespace QuizGame
         public string[] Answers { get; set; }
         public int CorrectAnswer { get; set; }
 
+        public Question() { }
+
 
         public Question(string statement, int correctAnswer, params string[] answers)
         {
