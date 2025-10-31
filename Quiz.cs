@@ -32,9 +32,6 @@ namespace QuizGame
             Questions.Add(q);
         }
 
-        public void RemoveQuestion(int index)
-        {
-
-        }
+        
     }
 }
